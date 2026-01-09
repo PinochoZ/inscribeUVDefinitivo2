@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cargando | InscribeUV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #0c5ea8 0%, #043a6b 55%, #032c52 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .loader-container {
+      text-align: center;
+    }
+
+    .spinner {
+      width: 70px;
+      height: 70px;
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top: 6px solid #ffffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .text {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader-container">
+    <div class="spinner"></div>
+    <div class="text">Cargando...</div>
+  </div>
+
+  <script>
+  // Proteger acceso directo
+  if (!localStorage.getItem("usuarioActivo")) {
+    window.location.replace("../index.html");
+  }
+
+  // Simular carga
+  setTimeout(() => {
+    window.location.replace("../inicio/inicio.html");
+  }, 1800);
+</script>
+
+
+</body>
+</html>

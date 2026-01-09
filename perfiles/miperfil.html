@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #0b2f57;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: 900px;
+      height: 420px;
+      background: linear-gradient(135deg, #0a3d73, #0b66b1);
+      color: #fff;
+      padding: 25px 35px;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .back {
+      width: 34px;
+      height: 34px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .header-text h1 {
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .title {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Content */
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: calc(100% - 80px);
+    }
+
+    .left,
+    .right {
+      padding: 20px 30px;
+    }
+
+    .left {
+      border-right: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .section p {
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .section strong {
+      font-weight: bold;
+    }
+
+    .right h3 {
+      font-size: 14px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .contact p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+  
+    .back {
+      cursor: pointer;
+      background: transparent;
+      color: #fff;
+    }
+    .back:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== MODO OSCURO ===== */
+    body.dark {
+      background: #0a0a0a;
+    }
+
+    body.dark .card {
+      background: linear-gradient(135deg, #1c1c1c, #2a2a2a);
+      color: #ffffff;
+    }
+
+    body.dark .left {
+      border-right: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark .back {
+      border-color: #ffffff;
+    }
+
+    body.dark .back:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+   /* ===== TITULO + MICROFONO ===== */
+.title-container {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-text {
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+/* Micrófono */
+.title-container .icon.mic {
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.title-container .icon.mic:hover {
+  transform: scale(1.15);
+  opacity: 0.85;
+}
+
+body.dark .title-container .icon.mic {
+  color: #ffffff;
+}
+
+/* ===== VOICE UI ===== */
+.voice-ui {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 30px;
+  z-index: 5000;
+}
+
+.voice-ui.oculto {
+  display: none;
+}
+
+.voice-ui .pulse {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+
+  </style>
+  
+
+</head>
+
+<body data-page="miperfil.html">
+  <div class="card">
+    <div class="header">
+      <button class="back" onclick="goBack()" aria-label="Regresar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+
+      <div class="header-text">
+        <h1>ALEXIS DANIEL PINO ZAVALETA</h1>
+        <p>MATRÍCULA: S22016064</p>
+      </div>
+
+    </div>
+
+    <div class="title-container">
+      <span class="title-text">MI PERFIL</span>
+      <span class="icon mic" onclick="iniciarVozSeguro()">🎤</span>
+    </div>
+
+
+    <div class="content">
+      <div class="left section">
+        <p><strong>Programa Educativo:</strong> Lic. en Tecnologías Computacionales</p>
+        <p><strong>Facultad:</strong> Facultad de Estadística e Informática</p>
+        <p><strong>Créditos Obtenidos:</strong> 255</p>
+        <p><strong>Créditos restantes:</strong> 50</p>
+        <p><strong>Estatus:</strong> Activo</p>
+      </div>
+
+      <div class="right section">
+        <h3>CONTACTO</h3>
+        <div class="contact">
+          <p><strong>Correo:</strong> zs22016064@estudiantes.uv.mx</p>
+          <p><strong>Teléfono:</strong> 2282xxx</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (!localStorage.getItem("usuarioActivo")) {
+  window.location.replace("../index.html");
+}
+
+  function goBack() {
+    window.location.href = '../inicio/inicio.html';
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("darkMode") === "on") {
+      document.body.classList.add("dark");
+    }
+  });
+</script>
+
+<div id="voice-ui" class="voice-ui oculto">
+  <div class="pulse"></div>
+  <p id="voice-text">Escuchando...</p>
+</div>
+
+<script src="../js/js.js"></script>
+<script src="miperfil.js"></script>
+
+
+</body>
+</html>
